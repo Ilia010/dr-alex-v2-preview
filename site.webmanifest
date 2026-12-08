@@ -1,0 +1,17 @@
+{
+  "name": "Приходько Александр — врач-остеопат",
+  "short_name": "Приходько",
+  "description": "Врач-невролог и остеопат. Приём в Хайфе и Бат-Яме.",
+  "lang": "ru",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#f5f8f9",
+  "theme_color": "#0d7a6e",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
