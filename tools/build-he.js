@@ -225,6 +225,19 @@ function build(page) {
       (text.includes('–') ? `>${text.replace(dateRange, '\u2066$&\u2069')}<` : full))))
     .join('');
 
+  // 7c. Биди-фикс телефона: в RTL-абзаце «+972 55-294-6487» распадается
+  //     на куски и копируется с невидимыми символами. <bdi dir="ltr">
+  //     держит номер единым LTR-фрагментом — и на экране, и в буфере обмена.
+  //     Только текстовые узлы с ивритом: JSON-LD и ссылки-номера не трогаем.
+  const phoneRe = /\+972[\s\u00A0\d-]{7,}/g;
+  s = s
+    .split(/(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>)/i)
+    .map((chunk, i) => (i % 2 ? chunk : chunk.replace(/>([^<>]*)</g, (full, text) => {
+      if (!text.includes('+972') || !/[\u0590-\u05FF]/.test(text)) return full;
+      return `>${text.replace(phoneRe, '<bdi dir="ltr">$&</bdi>')}<`;
+    })))
+    .join('');
+
   // 8. Микроразметка
   s = localizeLd(s, page);
 
