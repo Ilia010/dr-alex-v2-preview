@@ -9,7 +9,10 @@
 
 const fs = require('fs');
 const path = require('path');
-const { HE, META } = require('../../tools/he-dictionary');
+const BASE = require('../../tools/he-dictionary');
+const EXTRA = require('./he-extra');
+const HE = { ...BASE.HE, ...EXTRA.HE };
+const META = { ...BASE.META, ...EXTRA.META };
 
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'he');
@@ -37,9 +40,9 @@ function localizeLd(source, page) {
       if (node['@type'] === 'Physician') {
         node.name = 'אלכסנדר פריחודקו';
         node.alternateName = ['אלכסנדר פריחודקו', 'Alexandr Prikhodko', 'Александр Приходько'];
-        node.jobTitle = 'רופא נוירולוג, אוסטאופת';
+        node.jobTitle = 'רופא נוירולוג, מועמד למדעי הרפואה, אוסטאופת';
         node.url = page === 'index' ? `${DOMAIN}/he/` : `${DOMAIN}/he/education.html`;
-        node.description = 'רופא נוירולוג ואוסטאופת, דוקטור לאוסטאופתיה של אירופה (D.O.E.). קבלה בחיפה ובבת ים.';
+        node.description = 'רופא נוירולוג, מועמד למדעי הרפואה ואוסטאופת, דוקטור לאוסטאופתיה של אירופה (D.O.E.). קבלה בחיפה, בבת ים ובמרפאת השיניים «איצקוביץ׳ דנט».';
         node.telephone = '+972552946487';
         node.knowsLanguage = ['he', 'ru'];
         node.knowsAbout = ['אוסטאופתיה', 'אוסטאופתיה ביודינמית', 'גישה קרניוסוקרלית', 'שיטת בוסקה', 'נוירולוגיה'];
@@ -67,13 +70,16 @@ function localizeLd(source, page) {
           { '@type': 'City', name: 'בת ים' },
           { '@type': 'Country', name: 'ישראל' }
         ];
-        node.worksFor.name = 'מרפאת שיניים של ד״ר בוריס וד״ר תמר איצקוביץ׳';
+        node.worksFor.name = 'מרפאת שיניים «איצקוביץ׳ דנט»';
         node.worksFor.address.streetAddress = 'נתיב חן 2';
         node.worksFor.address.addressLocality = 'חיפה';
         node.alumniOf[0].name = 'האוניברסיטה הרפואית ע״ש סצ׳נוב, מוסקבה';
-        node.alumniOf[1].name = 'האקדמיה הרפואית של סנקט פטרבורג (СПбМАПО) — המכון לרפואה אוסטאופתית';
+        node.alumniOf[1].name = 'האקדמיה הרפואית של סנקט פטרבורג — המכון לרפואה אוסטאופתית';
+        node.alumniOf[2].name = 'אוניברסיטת ז׳נבה, שווייץ';
+        node.memberOf[0].name = 'האגודה האוסטאופתית הרוסית (ROSA)';
         node.hasCredential[0].name = 'D.O.E. — דוקטור לאוסטאופתיה של אירופה';
         node.hasCredential[1].name = 'הסבה מקצועית לאוסטאופתיה, 3,000 שעות';
+        node.hasCredential[2].name = 'מועמד למדעי הרפואה';
       }
     }
   } else if (json['@type'] === 'BreadcrumbList') {
@@ -136,7 +142,7 @@ function build(page) {
   s = s.replace(/  <aside class="lang-hint"[\s\S]*?<\/aside>\n\n/, '');
 
   const docAlts = {
-    'Диплом о переподготовке по остеопатии, СПбМАПО, 2007': 'דיפלומה בהסבה לאוסטאופתיה, СПбМАПО, 2007',
+    'Диплом о переподготовке по остеопатии, СПбМАПО, 2007': 'דיפלומה בהסבה לאוסטאופתיה, סנקט פטרבורג, 2007',
     "Свидетельство École Supérieure d'Ostéopathie, Париж": 'תעודת École Supérieure d’Ostéopathie, פריז',
     'Диплом D.O.E. — доктор остеопатии Европы, Женева': 'דיפלומה D.O.E. — דוקטור לאוסטאופתיה של אירופה, ז׳נבה',
     'Сертификат по биодинамической остеопатии, 350 часов': 'תעודה באוסטאופתיה ביודינמית, 350 שעות',
