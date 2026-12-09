@@ -156,6 +156,18 @@ if (topbar) {
   );
 })();
 
+/* ---------- поле описания проблемы растёт под текст ---------- */
+document.querySelectorAll("textarea").forEach((area) => {
+  const grow = () => {
+    area.style.height = "auto";
+    area.style.height = `${area.scrollHeight}px`;
+  };
+
+  grow();
+  area.addEventListener("input", grow);
+  window.addEventListener("resize", grow);
+});
+
 /* ---------- запись через WhatsApp ---------- */
 const WA_NUMBER = "972552946487";
 

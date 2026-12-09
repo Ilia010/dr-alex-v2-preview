@@ -346,7 +346,7 @@ img { max-width: 100%; display: block; }
   text-transform: uppercase;
   color: var(--brand-ink);
   margin-bottom: 22px;
-  padding: 6px 14px 6px 6px;
+  padding: 6px 14px 6px 14px;
   background: var(--brand-soft);
   border-radius: 999px;
 }
@@ -477,6 +477,10 @@ img { max-width: 100%; display: block; }
   color: var(--brand-ink);
   letter-spacing: -0.02em;
 }
+
+/* Иврит не входит в Plus Jakarta Sans: держим ту же системную гарнитуру, что и в остальном тексте.
+   Вес 800 Chrome уводит в Times New Roman, потому что у системного шрифта нет такого начертания для иврита. */
+html[lang="he"] .hero__badge strong { font-family: var(--sans); font-weight: 700; letter-spacing: 0; }
 
 .hero__ring {
   position: absolute;
@@ -1048,7 +1052,8 @@ img { max-width: 100%; display: block; }
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-.field textarea { resize: vertical; min-height: 92px; }
+/* Поле «что беспокоит» растёт под текст, ручки изменения размера нет. */
+.field textarea { resize: none; overflow: hidden; min-height: 92px; }
 
 .field input:focus,
 .field select:focus,

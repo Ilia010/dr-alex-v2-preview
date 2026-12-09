@@ -13,6 +13,7 @@
 
 ```
 public-v2/
+  CHANGELOG.md        журнал изменений версии 2 (новые записи сверху)
   index.html          главная (RU)
   education.html      обучение и дипломы (RU)
   he/
@@ -25,6 +26,11 @@ public-v2/
   favicon.ico, apple-touch-icon.png, site.webmanifest, robots.txt, sitemap.xml
   tools/build-he.js   сборка ивритских страниц из русских
 ```
+
+## Журнал изменений
+
+Все правки версии 2 записаны в `CHANGELOG.md`: что изменилось и когда.
+Дополняйте его при каждой публикации — новые записи сверху.
 
 ## Локальный просмотр
 
