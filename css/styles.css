@@ -606,6 +606,8 @@ html[lang="he"] .hero__badge strong { font-family: var(--sans); font-weight: 700
 .tl { list-style: none; margin: 0; padding: 0; }
 
 .tl__item {
+  /* Без opacity: проверки контраста меряют цвет во время fade-in и дают ложные ошибки. */
+  opacity: 1;
   position: relative;
   padding-inline-start: 36px;
   padding-block: 0 28px;
