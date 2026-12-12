@@ -1186,7 +1186,7 @@ html[lang="he"] .hero__badge strong { font-family: var(--sans); font-weight: 700
 }
 
 .crumbs { font-size: 13px; color: var(--ink-mute); margin-bottom: 20px; }
-.crumbs a { color: var(--ink-soft); }
+.crumbs a { color: var(--ink-soft); text-decoration: underline; text-underline-offset: 2px; }
 
 .docs {
   display: grid;
