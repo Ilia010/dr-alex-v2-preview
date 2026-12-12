@@ -11,6 +11,7 @@
   --brand-ink: #075b53;
   --brand-soft: #e3f4ef;
   --accent: #2f6fed;
+  --accent-ink: #1e50c0;
   --accent-soft: #e8efff;
   --line: rgba(15, 32, 39, 0.1);
   --line-strong: rgba(15, 32, 39, 0.18);
@@ -556,7 +557,7 @@ html[lang="he"] .hero__badge strong { font-family: var(--sans); font-weight: 700
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-ink);
   margin-bottom: 4px;
 }
 
@@ -638,7 +639,7 @@ html[lang="he"] .hero__badge strong { font-family: var(--sans); font-weight: 700
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-ink);
   margin-bottom: 3px;
 }
 
@@ -780,7 +781,7 @@ html[lang="he"] .hero__badge strong { font-family: var(--sans); font-weight: 700
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-ink);
   margin-bottom: 3px;
 }
 
